@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مكتبة ياسين</string>
+    <string name="app_name_ar">مكتبة ياسين</string>
+    <string name="app_name_en">Yaseen Library Print</string>
+    <string name="tagline">طباعة احترافية للهواتف</string>
+    <string name="nav_dashboard">الرئيسية</string>
+    <string name="nav_printers">الطابعات</string>
+    <string name="nav_documents">المستندات</string>
+    <string name="nav_profiles">ملفات الطباعة</string>
+    <string name="nav_history">السجل</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="status_not_connected">غير متصل</string>
+    <string name="status_searching">جارٍ البحث…</string>
+    <string name="status_connecting">جارٍ الاتصال…</string>
+    <string name="status_connected">متصل</string>
+    <string name="status_disconnected">تم قطع الاتصال</string>
+    <string name="status_failed">فشل الاتصال</string>
+    <string name="status_unsupported">طابعة غير مدعومة</string>
+    <string name="status_unknown">حالة غير معروفة</string>
+</resources>
