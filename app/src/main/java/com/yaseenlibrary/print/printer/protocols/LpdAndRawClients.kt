@@ -26,10 +26,9 @@ class LpdClient(private val timeoutMs: Int = 5000) {
             val out = socket.getOutputStream()
             val inp = socket.getInputStream()
 
-            // Receive printer job command: 0x02 <queue>
-
-            out.write("$queue
-".toByteArray(StandardCharsets.US_ASCII))
+            // Receive printer job command: 0x02 <queue>\n
+            out.write(0x02)
+            out.write("$queue\n".toByteArray(StandardCharsets.US_ASCII))
             out.flush()
             checkAck(inp.read(), "LPD queue command rejected")
 
@@ -37,17 +36,12 @@ class LpdClient(private val timeoutMs: Int = 5000) {
             val hostName = "yaseen"
             val cfName = "cfA$jobNum$hostName"
             val dfName = "dfA$jobNum$hostName"
-            val controlFile = "H$hostName
-Pyaseen
-J${jobName.take(31)}
-l$dfName
-U$dfName
-"
+            val controlFile = "H$hostName\nPyaseen\nJ${jobName.take(31)}\nl$dfName\nU$dfName\n"
                 .toByteArray(StandardCharsets.US_ASCII)
 
-            // Control file
-            out.write("${controlFile.size} $cfName
-".toByteArray(StandardCharsets.US_ASCII))
+            // Control file (0x02)
+            out.write(0x02)
+            out.write("${controlFile.size} $cfName\n".toByteArray(StandardCharsets.US_ASCII))
             out.flush()
             checkAck(inp.read(), "LPD control header rejected")
             out.write(controlFile)
@@ -55,9 +49,9 @@ U$dfName
             out.flush()
             checkAck(inp.read(), "LPD control file rejected")
 
-            // Data file
-            out.write("${data.size} $dfName
-".toByteArray(StandardCharsets.US_ASCII))
+            // Data file (0x03)
+            out.write(0x03)
+            out.write("${data.size} $dfName\n".toByteArray(StandardCharsets.US_ASCII))
             out.flush()
             checkAck(inp.read(), "LPD data header rejected")
             out.write(data)
@@ -90,11 +84,9 @@ class RawSocketClient(private val timeoutMs: Int = 5000) {
             socket.soTimeout = timeoutMs * 2
             socket.connect(InetSocketAddress(host, port), timeoutMs)
             val out = socket.getOutputStream()
-            val pjlStart = "%-12345X@PJL ENTER LANGUAGE=$formatHeader
-"
+            val pjlStart = "\u001B%-12345X@PJL ENTER LANGUAGE=$formatHeader\r\n"
                 .toByteArray(StandardCharsets.US_ASCII)
-            val pjlEnd = "
-%-12345X".toByteArray(StandardCharsets.US_ASCII)
+            val pjlEnd = "\r\n\u001B%-12345X".toByteArray(StandardCharsets.US_ASCII)
             val stream = ByteArrayOutputStream(pjlStart.size + payload.size + pjlEnd.size)
             stream.write(pjlStart)
             stream.write(payload)
