@@ -143,8 +143,7 @@ fun PrintingHistoryScreen(vm: MainViewModel, nav: NavHostController) {
                             headlineContent = { Text(job.documentName, fontWeight = FontWeight.SemiBold) },
                             supportingContent = {
                                 val dateStr = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(job.timestamp))
-                                Text("${job.printerName} • ${job.settingsSummary}
-$dateStr • ${job.status}")
+                                Text("${job.printerName} • ${job.settingsSummary}\n$dateStr • ${job.status}")
                             },
                             trailingContent = {
                                 IconButton(onClick = { vm.deleteHistoryJob(job) }) {
